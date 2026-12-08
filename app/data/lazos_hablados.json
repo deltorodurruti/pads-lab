@@ -1,0 +1,130 @@
+{
+ "casete": {
+  "nombre": "Acorde de casete",
+  "descripcion": "Un acorde suave que se desafina entero, como una cinta gastada (Boards of Canada). Con un siseo leve de fondo."
+ },
+ "piano_budd": {
+  "nombre": "Piano en niebla",
+  "descripcion": "Dos acordes de piano muy blandos, con el pedal pisado y mucha reverb (Harold Budd)."
+ },
+ "cs80": {
+  "nombre": "Bronces CS-80",
+  "descripcion": "Un acorde ancho de sintetizador que se abre despacio, con vibrato que llega tarde (Vangelis, Blade Runner)."
+ },
+ "cello_lento": {
+  "nombre": "Cellos lentos",
+  "descripcion": "Cellos y violas graves que entran en 5 segundos, con el roce del arco (Jóhann Jóhannsson)."
+ },
+ "cuerda_inversa": {
+  "nombre": "Cuerda invertida",
+  "descripcion": "Un acorde de cuerdas que crece hacia el final y se corta, con el eco al revés, como una cinta dada vuelta."
+ },
+ "arco": {
+  "nombre": "Guitarra con arco",
+  "descripcion": "Una guitarra tocada con arco que crece con el pedal de volumen, con un brillo de octava arriba (Sigur Rós)."
+ },
+ "halo": {
+  "nombre": "Halo",
+  "descripcion": "Un acorde que florece nota por nota en una reverb larguísima y brillante (Cocteau Twins, Slowdive)."
+ },
+ "lluvia_burial": {
+  "nombre": "Lluvia de ciudad",
+  "descripcion": "Lluvia y crujido de vinilo sobre un acorde apagado, como oído desde otra pieza (Burial)."
+ },
+ "voces_cortadas": {
+  "nombre": "Voces cortadas",
+  "descripcion": "Sílabas «ah» agudas y cortas, a destiempo, con la afinación que se mece (Burial)."
+ },
+ "sombra": {
+  "nombre": "Sombra",
+  "descripcion": "Graves apagados que laten lento y aparecen y se van en una sala enorme (Aphex Twin, SAW II)."
+ },
+ "campana_tubular": {
+  "nombre": "Campana tubular",
+  "descripcion": "Dos campanadas de tubo de orquesta: la tónica y, mucho después, la quinta."
+ },
+ "cuenco": {
+  "nombre": "Cuenco tibetano",
+  "descripcion": "Un golpe suave de cuenco que late mientras se apaga, durante casi medio minuto."
+ },
+ "orbita": {
+  "nombre": "Cristal orbital",
+  "descripcion": "Campanas de metal golpeadas juntas que giran de un oído al otro."
+ },
+ "motor": {
+  "nombre": "Motor de bajo",
+  "descripcion": "Un bajo grave sincopado a 120 bpm, con el filtro que se cierra en cada nota."
+ },
+ "coro": {
+  "nombre": "Voces lejanas",
+  "descripcion": "Un coro cantando «aaah» muy suave. Una sola nota que aparece, flota unos 7 segundos y se va."
+ },
+ "cuerdas": {
+  "nombre": "Cortina de cuerdas",
+  "descripcion": "Una nota larga de cuerdas que sube despacio, como una cortina que se abre. Se queda unos 11 segundos."
+ },
+ "cristal": {
+  "nombre": "Campana de vidrio",
+  "descripcion": "Un toque de cristal con un eco larguísimo, de unos 10 segundos."
+ },
+ "aire": {
+  "nombre": "Viento con nota",
+  "descripcion": "Una exhalación que suena con las notas del acorde, como el viento por una botella."
+ },
+ "armonio": {
+  "nombre": "Armonio",
+  "descripcion": "Un acorde abierto de armonio que respira unos 8 segundos y se retira."
+ },
+ "campana": {
+  "nombre": "Campana grave",
+  "descripcion": "Una campanada de bronce con una cola larguísima, de más de 15 segundos."
+ },
+ "voz_baja": {
+  "nombre": "Voces graves",
+  "descripcion": "Voces de registro bajo cantando «oh», una nota de unos 9 segundos."
+ },
+ "bajo808": {
+  "nombre": "Bajo 808",
+  "descripcion": "Un bajo de trap muy grave, con caída de tono y cola larga, a 150 bpm."
+ },
+ "hats_trap": {
+  "nombre": "Charles de trap",
+  "descripcion": "Charles finos con ráfagas rápidas, a 150 bpm."
+ },
+ "bajo_hiphop": {
+  "nombre": "Bajo de hip hop",
+  "descripcion": "Bajo redondo y corto de boom bap, a 96 bpm."
+ },
+ "polvo_vinilo": {
+  "nombre": "Polvo de vinilo",
+  "descripcion": "Crujido de disco viejo para dar textura. Suena bajito: es normal."
+ },
+ "drone_oscuro": {
+  "nombre": "Zumbido oscuro",
+  "descripcion": "Zumbido grave y saturado, para trap y metal."
+ },
+ "flauta_cinta": {
+  "nombre": "Flautas de cinta",
+  "descripcion": "Una nota de flautas tipo mellotron, como en los discos de los 60."
+ },
+ "seno": {
+  "nombre": "Seno puro",
+  "descripcion": "Dos tonos agudísimos y limpios que entran y salen en tres ráfagas largas. Seco, sin eco: es el sonido de Alva Noto."
+ },
+ "sub_tic": {
+  "nombre": "Latido grave",
+  "descripcion": "Un tono muy grave que late en golpecitos secos con un patrón irregular, como un pulso de máquina."
+ },
+ "lluvia": {
+  "nombre": "Lluvia digital",
+  "descripcion": "Pitidos mínimos y agudos que caen dispersos de un oído al otro, sin eco. Suena bajito: es normal."
+ },
+ "nieve": {
+  "nombre": "Estática fina",
+  "descripcion": "Interferencia agudísima en ráfagas breves y suaves, como un aparato lejano."
+ },
+ "dron": {
+  "nombre": "Zumbido grave",
+  "descripcion": "Un sonido grave y parejo que no se detiene. Es el piso donde se apoyan los demás."
+ }
+}

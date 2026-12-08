@@ -1,0 +1,34 @@
+# nada de binarios ni de instaladores en el repositorio
+*.wav
+*.als
+*.alc
+*.zip
+*.pkg
+*.dmg
+*.exe
+__pycache__/
+*.pyc
+.DS_Store
+*.bak*
+
+# artefactos locales (navegador de pruebas y grafo de código)
+.playwright-cli/
+graphify-out/
+
+# estado de la app en esta máquina (se recrea solo)
+app/data/pads_libres.json
+app/data/teclado.json
+.playwright-mcp/
+
+# trabajo local que no va al repositorio público
+respaldos/
+docs/superpowers/
+prototypes/
+design-refs/
+tmp/
+/*.png
+AGENTS.md
+CLAUDE.md
+CODEX_BRIEF_*.md
+INFORME_*.txt
+PROJECT_STATE.md

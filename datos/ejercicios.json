@@ -1,0 +1,247 @@
+{
+  "piano": {
+    "semanas": [
+      {
+        "semana": 1,
+        "titulo": "Cinco dedos - posición de Do mayor (Beyer 1-5)",
+        "ejercicios": [
+          {"num": 1, "nombre": "Ej. 1 - Do mayor cinco dedos mano derecha", "notas": ["C4","D4","E4","F4","G4","F4","E4","D4"], "digitaciones": "1-2-3-4-5-4-3-2", "compases": 2, "tempo": 60, "mano": "D"},
+          {"num": 2, "nombre": "Ej. 2 - Do mayor cinco dedos mano izquierda", "notas": ["C3","B2","A2","G2","F2","G2","A2","B2"], "digitaciones": "5-4-3-2-1-2-3-4", "compases": 2, "tempo": 60, "mano": "I"},
+          {"num": 3, "nombre": "Ej. 3 - Do mayor manos juntas (movimiento contrario)", "notas": ["C4","D4","E4","F4","G4","F4","E4","D4"], "digitaciones": "D:1-2-3-4-5-4-3-2 / I:5-4-3-2-1-2-3-4", "compases": 2, "tempo": 60, "mano": "ambas"},
+          {"num": 4, "nombre": "Ej. 4 - Do mayor manos juntas (movimiento paralelo)", "notas": ["C4","D4","E4","F4","G4","F4","E4","D4"], "digitaciones": "D:1-2-3-4-5-4-3-2 / I:1-2-3-4-5-4-3-2", "compases": 2, "tempo": 60, "mano": "ambas"},
+          {"num": 5, "nombre": "Ej. 5 - Do mayor cinco dedos con corcheas", "notas": ["C4","D4","E4","F4","G4","F4","E4","D4","C4","D4","E4","F4","G4","F4","E4","D4"], "digitaciones": "1-2-3-4-5-4-3-2-1-2-3-4-5-4-3-2", "compases": 4, "tempo": 60, "mano": "D"}
+        ]
+      },
+      {
+        "semana": 2,
+        "titulo": "Cinco dedos - posición de Sol mayor (Beyer 6-10)",
+        "ejercicios": [
+          {"num": 6, "nombre": "Ej. 6 - Sol mayor cinco dedos mano derecha", "notas": ["G4","A4","B4","C5","D5","C5","B4","A4"], "digitaciones": "1-2-3-4-5-4-3-2", "compases": 2, "tempo": 60, "mano": "D"},
+          {"num": 7, "nombre": "Ej. 7 - Sol mayor cinco dedos mano izquierda", "notas": ["G3","F#3","E3","D3","C3","D3","E3","F#3"], "digitaciones": "5-4-3-2-1-2-3-4", "compases": 2, "tempo": 60, "mano": "I"},
+          {"num": 8, "nombre": "Ej. 8 - Sol mayor manos juntas", "notas": ["G4","A4","B4","C5","D5","C5","B4","A4"], "digitaciones": "D:1-2-3-4-5-4-3-2 / I:5-4-3-2-1-2-3-4", "compases": 2, "tempo": 60, "mano": "ambas"},
+          {"num": 9, "nombre": "Ej. 9 - Sol mayor con corcheas", "notas": ["G4","A4","B4","C5","D5","C5","B4","A4","G4","A4","B4","C5","D5","C5","B4","A4"], "digitaciones": "1-2-3-4-5-4-3-2-1-2-3-4-5-4-3-2", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 10, "nombre": "Ej. 10 - Repaso Do y Sol mayor", "notas": ["C4","D4","E4","F4","G4","F4","E4","D4","G4","A4","B4","C5","D5","C5","B4","A4"], "digitaciones": "Do:1-2-3-4-5-4-3-2 / Sol:1-2-3-4-5-4-3-2", "compases": 4, "tempo": 60, "mano": "D"}
+        ]
+      },
+      {
+        "semana": 3,
+        "titulo": "Escalas mayores 1 octava - Do, Sol, Fa (Beyer 11-15)",
+        "ejercicios": [
+          {"num": 11, "nombre": "Ej. 11 - Escala Do mayor 1 octava mano derecha", "notas": ["C4","D4","E4","F4","G4","A4","B4","C5","B4","A4","G4","F4","E4","D4","C4"], "digitaciones": "1-2-3-1-2-3-4-5-4-3-2-1-3-2-1", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 12, "nombre": "Ej. 12 - Escala Do mayor 1 octava mano izquierda", "notas": ["C3","B2","A2","G2","F2","E2","D2","C2","D2","E2","F2","G2","A2","B2","C3"], "digitaciones": "5-4-3-2-1-3-2-1-2-3-1-2-3-4-5", "compases": 4, "tempo": 60, "mano": "I"},
+          {"num": 13, "nombre": "Ej. 13 - Escala Sol mayor 1 octava", "notas": ["G4","A4","B4","C5","D5","E5","F#5","G5","F#5","E5","D5","C5","B4","A4","G4"], "digitaciones": "1-2-3-1-2-3-4-5-4-3-2-1-3-2-1", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 14, "nombre": "Ej. 14 - Escala Fa mayor 1 octava", "notas": ["F4","G4","A4","Bb4","C5","D5","E5","F5","E5","D5","C5","Bb4","A4","G4","F4"], "digitaciones": "1-2-3-4-1-2-3-4-3-2-1-4-3-2-1", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 15, "nombre": "Ej. 15 - Arpegios Do, Sol, Fa mayor", "notas": ["C4","E4","G4","C5","G4","E4","C4","G4","B4","D5","G5","D5","B4","G4","F4","A4","C5","F5","C5","A4","F4"], "digitaciones": "Do:1-2-3-5-3-2-1 / Sol:1-2-3-5-3-2-1 / Fa:1-2-3-5-3-2-1", "compases": 6, "tempo": 60, "mano": "D"}
+        ]
+      },
+      {
+        "semana": 4,
+        "titulo": "Escalas mayores 1 octava - Re, La, Mi (Beyer 16-20)",
+        "ejercicios": [
+          {"num": 16, "nombre": "Ej. 16 - Escala Re mayor 1 octava", "notas": ["D4","E4","F#4","G4","A4","B4","C#5","D5","C#5","B4","A4","G4","F#4","E4","D4"], "digitaciones": "1-2-3-1-2-3-4-5-4-3-2-1-3-2-1", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 17, "nombre": "Ej. 17 - Escala La mayor 1 octava", "notas": ["A4","B4","C#5","D5","E5","F#5","G#5","A5","G#5","F#5","E5","D5","C#5","B4","A4"], "digitaciones": "1-2-3-1-2-3-4-5-4-3-2-1-3-2-1", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 18, "nombre": "Ej. 18 - Escala Mi mayor 1 octava", "notas": ["E4","F#4","G#4","A4","B4","C#5","D#5","E5","D#5","C#5","B4","A4","G#4","F#4","E4"], "digitaciones": "1-2-3-1-2-3-4-5-4-3-2-1-3-2-1", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 19, "nombre": "Ej. 19 - Arpegios Re, La, Mi mayor", "notas": ["D4","F#4","A4","D5","A4","F#4","D4","A4","C#5","E5","A5","E5","C#5","A4","E4","G#4","B4","E5","B4","G#4","E4"], "digitaciones": "Re:1-2-3-5-3-2-1 / La:1-2-3-5-3-2-1 / Mi:1-2-3-5-3-2-1", "compases": 6, "tempo": 60, "mano": "D"},
+          {"num": 20, "nombre": "Ej. 20 - Repaso 6 escalas mayores", "notas": ["C4","D4","E4","F4","G4","A4","B4","C5","G4","A4","B4","C5","D5","E5","F#5","G5","F4","G4","A4","Bb4","C5","D5","E5","F5","D4","E4","F#4","G4","A4","B4","C#5","D5","A4","B4","C#5","D5","E5","F#5","G#5","A5","E4","F#4","G#4","A4","B4","C#5","D#5","E5"], "digitaciones": "cada escala con su digitación", "compases": 12, "tempo": 60, "mano": "D"}
+        ]
+      },
+      {
+        "semana": 5,
+        "titulo": "Escalas menores naturales/armónicas 1 octava (Beyer 21-25)",
+        "ejercicios": [
+          {"num": 21, "nombre": "Ej. 21 - Escala La menor natural", "notas": ["A4","B4","C5","D5","E5","F5","G5","A5","G5","F5","E5","D5","C5","B4","A4"], "digitaciones": "1-2-3-1-2-3-4-5-4-3-2-1-3-2-1", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 22, "nombre": "Ej. 22 - Escala La menor armónica", "notas": ["A4","B4","C5","D5","E5","F5","G#5","A5","G#5","F5","E5","D5","C5","B4","A4"], "digitaciones": "1-2-3-1-2-3-4-5-4-3-2-1-3-2-1", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 23, "nombre": "Ej. 23 - Escala Mi menor natural", "notas": ["E4","F#4","G4","A4","B4","C5","D5","E5","D5","C5","B4","A4","G4","F#4","E4"], "digitaciones": "1-2-3-1-2-3-4-5-4-3-2-1-3-2-1", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 24, "nombre": "Ej. 24 - Escala Mi menor armónica", "notas": ["E4","F#4","G4","A4","B4","C5","D#5","E5","D#5","C5","B4","A4","G4","F#4","E4"], "digitaciones": "1-2-3-1-2-3-4-5-4-3-2-1-3-2-1", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 25, "nombre": "Ej. 25 - Escalas menores Re, Sol, Do", "notas": ["D4","E4","F4","G4","A4","Bb4","C5","D5","C5","Bb4","A4","G4","F4","E4","D4","G4","A4","Bb4","C5","D5","Eb5","F5","G5","F5","Eb5","D5","C5","Bb4","A4","G4","C4","D4","Eb4","F4","G4","A4","Bb4","C5","D5","C5","Bb4","A4","G4","F4","Eb4","D4","C4"], "digitaciones": "cada escala con su digitación", "compases": 12, "tempo": 60, "mano": "D"}
+        ]
+      },
+      {
+        "semana": 6,
+        "titulo": "Escalas 2 octavas - Do, Sol, Fa mayor (Beyer 26-30)",
+        "ejercicios": [
+          {"num": 26, "nombre": "Ej. 26 - Escala Do mayor 2 octavas mano derecha", "notas": ["C4","D4","E4","F4","G4","A4","B4","C5","D5","E5","F5","G5","A5","B5","C6","B5","A5","G5","F5","E5","D5","C5","B4","A4","G4","F4","E4","D4","C4"], "digitaciones": "1-2-3-1-2-3-4-1-2-3-1-2-3-4-5-4-3-2-1-3-2-1-3-2-1-3-2-1", "compases": 8, "tempo": 60, "mano": "D"},
+          {"num": 27, "nombre": "Ej. 27 - Escala Do mayor 2 octavas mano izquierda", "notas": ["C3","B2","A2","G2","F2","E2","D2","C2","B1","A1","G1","F1","E1","D1","C1","D1","E1","F1","G1","A1","B1","C2","D2","E2","F2","G2","A2","B2","C3"], "digitaciones": "5-4-3-2-1-3-2-1-4-3-2-1-3-2-1-2-3-1-2-3-4-1-2-3-4-5", "compases": 8, "tempo": 60, "mano": "I"},
+          {"num": 28, "nombre": "Ej. 28 - Escala Sol mayor 2 octavas", "notas": ["G4","A4","B4","C5","D5","E5","F#5","G5","A5","B5","C6","D6","E6","F#6","G6","F#6","E6","D6","C6","B5","A5","G5","F#5","E5","D5","C5","B4","A4","G4"], "digitaciones": "1-2-3-1-2-3-4-1-2-3-1-2-3-4-5-4-3-2-1-3-2-1-3-2-1-3-2-1", "compases": 8, "tempo": 60, "mano": "D"},
+          {"num": 29, "nombre": "Ej. 29 - Escala Fa mayor 2 octavas", "notas": ["F4","G4","A4","Bb4","C5","D5","E5","F5","G5","A5","Bb5","C6","D6","E6","F6","E6","D6","C6","Bb5","A5","G5","F5","E5","D5","C5","Bb4","A4","G4","F4"], "digitaciones": "1-2-3-4-1-2-3-4-1-2-3-4-1-2-3-2-1-4-3-2-1-4-3-2-1-4-3-2-1", "compases": 8, "tempo": 60, "mano": "D"},
+          {"num": 30, "nombre": "Ej. 30 - Arpegios 2 octavas Do, Sol, Fa", "notas": ["C4","E4","G4","C5","E5","G5","C6","G5","E5","C5","G4","E4","C4","G4","B4","D5","G5","B5","D6","G6","D6","B5","G5","D5","B4","G4","F4","A4","C5","F5","A5","C6","F6","C6","A5","F5","C5","A4","F4"], "digitaciones": "cada arpegio 1-2-3-5-3-2-1", "compases": 12, "tempo": 60, "mano": "D"}
+        ]
+      },
+      {
+        "semana": 7,
+        "titulo": "Escalas 2 octavas - Re, La, Mi mayor (Beyer 31-35)",
+        "ejercicios": [
+          {"num": 31, "nombre": "Ej. 31 - Escala Re mayor 2 octavas", "notas": ["D4","E4","F#4","G4","A4","B4","C#5","D5","E5","F#5","G#5","A5","B5","C#6","D6","C#6","B5","A5","G#5","F#5","E5","D5","C#5","B4","A4","G4","F#4","E4","D4"], "digitaciones": "1-2-3-1-2-3-4-1-2-3-1-2-3-4-5-4-3-2-1-3-2-1-3-2-1-3-2-1", "compases": 8, "tempo": 60, "mano": "D"},
+          {"num": 32, "nombre": "Ej. 32 - Escala La mayor 2 octavas", "notas": ["A4","B4","C#5","D5","E5","F#5","G#5","A5","B5","C#6","D6","E6","F#6","G#6","A6","G#6","F#6","E6","D6","C#6","B5","A5","G#5","F#5","E5","D5","C#5","B4","A4"], "digitaciones": "1-2-3-1-2-3-4-1-2-3-1-2-3-4-5-4-3-2-1-3-2-1-3-2-1-3-2-1", "compases": 8, "tempo": 60, "mano": "D"},
+          {"num": 33, "nombre": "Ej. 33 - Escala Mi mayor 2 octavas", "notas": ["E4","F#4","G#4","A4","B4","C#5","D#5","E5","F#5","G#5","A#5","B5","C#6","D#6","E6","D#6","C#6","B5","A#5","G#5","F#5","E5","D#5","C#5","B4","A4","G#4","F#4","E4"], "digitaciones": "1-2-3-1-2-3-4-1-2-3-1-2-3-4-5-4-3-2-1-3-2-1-3-2-1-3-2-1", "compases": 8, "tempo": 60, "mano": "D"},
+          {"num": 34, "nombre": "Ej. 34 - Escalas menores 2 octavas (La, Mi, Re)", "notas": ["A4","B4","C5","D5","E5","F5","G#5","A5","B5","C#6","D6","E6","F#6","G#6","A6","G#6","F#6","E6","D6","C#6","B5","A5","G#5","F5","E5","D5","C5","B4","A4","E4","F#4","G4","A4","B4","C5","D#5","E5","F#5","G#5","A#5","B5","C#6","D#6","E6","D#6","C#6","B5","A#5","G#5","F#5","E5","D#5","C5","B4","A4","G#4","F#4","E4","D4","E4","F#4","G4","A4","Bb4","C5","D5","Eb5","F5","G5","F5","Eb5","D5","C5","Bb4","A4","G4","F#4","E4","D4"], "digitaciones": "cada escala con su digitación", "compases": 16, "tempo": 60, "mano": "D"},
+          {"num": 35, "nombre": "Ej. 35 - Arpegios 2 octavas Re, La, Mi", "notas": ["D4","F#4","A4","D5","F#5","A5","D6","A5","F#5","D5","A4","F#4","D4","A4","C#5","E5","A5","C#6","E6","A6","E6","C#6","A5","E5","C#5","A4","E4","G#4","B4","E5","G#5","B5","E6","B5","G#5","E5","B4","G#4","E4"], "digitaciones": "cada arpegio 1-2-3-5-3-2-1", "compases": 12, "tempo": 60, "mano": "D"}
+        ]
+      },
+      {
+        "semana": 8,
+        "titulo": "Terceras y sextas - Do, Sol, Fa mayor (Beyer 36-40)",
+        "ejercicios": [
+          {"num": 36, "nombre": "Ej. 36 - Terceras Do mayor mano derecha", "notas": ["C4E4","D4F4","E4G4","F4A4","G4B4","A4C5","B4D5","C5E5","E5C5","D5B4","C5A4","B4G4","A4F4","G4E4","F4D4","E4C4"], "digitaciones": "1-3,2-4,3-5,1-3,2-4,3-5,1-3,2-4", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 37, "nombre": "Ej. 37 - Sextas Do mayor", "notas": ["C4A4","D4B4","E4C5","F4D5","G4E5","A4F5","B4G5","C5A5","A5C5","G5B4","F5A4","E5G4","D5F4","C5E4","B4D4","A4C4"], "digitaciones": "1-5,2-5,3-5,1-5,2-5,3-5,1-5,2-5", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 38, "nombre": "Ej. 38 - Terceras Sol mayor", "notas": ["G4B4","A4C5","B4D5","C5E5","D5F#5","E5G5","F#5A5","G5B5","B5G5","A5F#5","G5E5","F#5D5","E5C5","D5B4","C5A4","B4G4"], "digitaciones": "1-3,2-4,3-5,1-3,2-4,3-5,1-3,2-4", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 39, "nombre": "Ej. 39 - Terceras Fa mayor", "notas": ["F4A4","G4Bb4","A4C5","Bb4D5","C5E5","D5F5","E5G5","F5A5","A5F5","G5E5","F5D5","E5C5","D5Bb4","C5A4","Bb4G4","A4F4"], "digitaciones": "1-3,2-4,3-5,1-3,2-4,3-5,1-3,2-4", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 40, "nombre": "Ej. 40 - Repaso terceras/sextas 6 tonalidades", "notas": ["C4E4","D4F4","E4G4","F4A4","G4B4","A4C5","B4D5","C5E5","G4B4","A4C5","B4D5","C5E5","D5F#5","E5G5","F#5A5","G5B5","F4A4","G4Bb4","A4C5","Bb4D5","C5E5","D5F5","E5G5","F5A5","D4F#4","E4G4","F#4A4","G4B4","A4C#5","B4D5","C#5E5","D5F#5","A4C#5","B4D5","C#5E5","D5F#5","E5G#5","F#5A5","G#5B5","A5C#6","E4G#4","F#4A4","G#4B4","A4C#5","B4D#5","C#5E5","D#5F#5","E5G#5","F#5A5"], "digitaciones": "cada tonalidad", "compases": 16, "tempo": 60, "mano": "D"}
+        ]
+      },
+      {
+        "semana": 9,
+        "titulo": "Escalas cromáticas y contrarias (Beyer 41-50)",
+        "ejercicios": [
+          {"num": 41, "nombre": "Ej. 41 - Escala cromática Do 1 octava", "notas": ["C4","C#4","D4","D#4","E4","F4","F#4","G4","G#4","A4","A#4","B4","C5","B4","A#4","A4","G#4","G4","F#4","F4","E4","D#4","D4","C#4","C4"], "digitaciones": "1-3-1-3-1-2-3-1-3-1-3-2-1-2-3-1-3-1-3-2-1-3-1-3-1", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 42, "nombre": "Ej. 42 - Escalas contrarias Do mayor", "notas": ["C4","D4","E4","F4","G4","A4","B4","C5"], "digitaciones": "D:1-2-3-1-2-3-4-5 / I:5-4-3-2-1-3-2-1", "compases": 4, "tempo": 60, "mano": "ambas"},
+          {"num": 43, "nombre": "Ej. 43 - Acordes tríada mayor (Do, Sol, Fa)", "notas": ["C4E4G4","G4B4D5","F4A4C5"], "digitaciones": "1-3-5", "compases": 3, "tempo": 60, "mano": "D"},
+          {"num": 44, "nombre": "Ej. 44 - Acordes tríada menor (La, Mi, Re)", "notas": ["A4C5E5","E4G4B4","D4F4A4"], "digitaciones": "1-3-5", "compases": 3, "tempo": 60, "mano": "D"},
+          {"num": 45, "nombre": "Ej. 45 - Inversiones acordes mayores", "notas": ["C4E4G4","E4G4C5","G4C5E5"], "digitaciones": "1-3-5, 1-2-5, 1-3-5", "compases": 3, "tempo": 60, "mano": "D"},
+          {"num": 46, "nombre": "Ej. 46 - Cadencias Do mayor (I-IV-V-I)", "notas": ["C4E4G4","F4A4C5","G4B4D5","C4E4G4"], "digitaciones": "1-3-5", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 47, "nombre": "Ej. 47 - Cadencias Sol mayor", "notas": ["G4B4D5","C5E5G5","D5F#5A5","G4B4D5"], "digitaciones": "1-3-5", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 48, "nombre": "Ej. 48 - Cadencias Fa mayor", "notas": ["F4A4C5","Bb4D5F5","C5E5G5","F4A4C5"], "digitaciones": "1-3-5", "compases": 4, "tempo": 60, "mano": "D"},
+          {"num": 49, "nombre": "Ej. 49 - Repaso escalas 12 tonalidades mayores/menores", "notas": ["C4","D4","E4","F4","G4","A4","B4","C5","B4","A4","G4","F4","E4","D4","C4","G4","A4","B4","C5","D5","E5","F#5","G5","F#5","E5","D5","C5","B4","A4","G4","F4","G4","A4","Bb4","C5","D5","E5","F5","G5","F5","E5","D5","C5","Bb4","A4","G4","D4","E4","F#4","G4","A4","B4","C#5","D5","C#5","B4","A4","G4","F#4","E4","D4","A4","B4","C5","D5","E5","F5","G#5","A5","G#5","F5","E5","D5","C5","B4","A4","E4","F#4","G4","A4","B4","C5","D#5","E5","D#5","C5","B4","A4","G4","F#4","E4","Bb4","C5","D5","Eb5","F5","G5","A5","Bb5","A5","G5","F5","Eb5","D5","C5","Bb4","Eb4","F4","G4","Ab4","Bb4","C5","D5","Eb5","Eb5","D5","C5","Bb4","Ab4","G4","F4","Eb4"], "digitaciones": "cada tonalidad", "compases": 24, "tempo": 60, "mano": "D"},
+          {"num": 50, "nombre": "Ej. 50 - Velocidad escalas Do mayor (metrónomo 80)", "notas": ["C4","D4","E4","F4","G4","A4","B4","C5","B4","A4","G4","F4","E4","D4","C4"], "digitaciones": "1-2-3-1-2-3-4-5-4-3-2-1-3-2-1", "compases": 4, "tempo": 80, "mano": "D"}
+        ]
+      },
+      {
+        "semana": 10,
+        "titulo": "Ejercicios intermedios Beyer 51-75 (resumen semanal)",
+        "ejercicios": [
+          {"num": 51, "nombre": "Ej. 51-55 - Escalas velocidades variables", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 60, "mano": "D", "nota": "Ejercicios 51-55 del Beyer: escalas con ritmos punteados, síncopas, acentos"},
+          {"num": 56, "nombre": "Ej. 56-60 - Arpegios extensiones 7ma", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 60, "mano": "D", "nota": "Ejercicios 56-60: arpegios de 7ma mayor, dominante, menor"},
+          {"num": 61, "nombre": "Ej. 61-65 - Escalas en terceras/sextas todas tonalidades", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 60, "mano": "D", "nota": "Ejercicios 61-65: intervalos en todas las tonalidades mayores/menores"},
+          {"num": 66, "nombre": "Ej. 66-70 - Trinos y mordentes", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 60, "mano": "D", "nota": "Ejercicios 66-70: ornamentación básica"},
+          {"num": 71, "nombre": "Ej. 71-75 - Piezas cortas estilo clásico", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 60, "mano": "D", "nota": "Ejercicios 71-75: pequeñas piezas aplicando técnica"}
+        ]
+      },
+      {
+        "semana": 11,
+        "titulo": "Ejercicios avanzados Beyer 76-106 (resumen semanal)",
+        "ejercicios": [
+          {"num": 76, "nombre": "Ej. 76-80 - Escalas 3-4 octavas", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 60, "mano": "D", "nota": "Ejercicios 76-80: extensión completa del teclado"},
+          {"num": 81, "nombre": "Ej. 81-85 - Arpegios 3-4 octavas", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 60, "mano": "D", "nota": "Ejercicios 81-85: arpegios completos mayor/menor/disminuido"},
+          {"num": 86, "nombre": "Ej. 86-90 - Acordes de 7ma y 9na", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 60, "mano": "D", "nota": "Ejercicios 86-90: armonía extendida"},
+          {"num": 91, "nombre": "Ej. 91-95 - Polirrítmicos y polifonía", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 60, "mano": "D", "nota": "Ejercicios 91-95: independencia de manos"},
+          {"num": 96, "nombre": "Ej. 96-100 - Estudios de concierto", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 60, "mano": "D", "nota": "Ejercicios 96-100: piezas de concierto nivel intermedio-avanzado"},
+          {"num": 101, "nombre": "Ej. 101-106 - Técnica virtuosa final", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 60, "mano": "D", "nota": "Ejercicios 101-106: preparación para repertorio avanzado"}
+        ]
+      },
+      {
+        "semana": 12,
+        "titulo": "Mantenimiento y repertorio (post-Beyer)",
+        "ejercicios": [
+          {"num": 107, "nombre": "Rutina diaria 20 min: escalas 4 octavas 3 tonalidades", "notas": [], "digitaciones": "rotar tonalidades", "compases": 0, "tempo": 80, "mano": "D", "nota": "Rotar 3 tonalidades por día, cubrir 12 en 4 días"},
+          {"num": 108, "nombre": "Arpegios 4 octavas mayor/menor/disminuido/7ma", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 80, "mano": "D", "nota": "Ciclo completo 12 tonalidades"},
+          {"num": 109, "nombre": "Terceras/sextas/octavas escalas", "notas": [], "digitaciones": "ver libro", "compases": 0, "tempo": 60, "mano": "D", "nota": "Intervalos en tonalidad del día"},
+          {"num": 110, "nombre": "Escalas cromáticas 4 octavas", "notas": [], "digitaciones": "1-3-1-3...", "compases": 0, "tempo": 100, "mano": "D", "nota": "Velocidad progresiva"},
+          {"num": 111, "nombre": "Repertorio: 1 pieza nivel actual + 1 estudio", "notas": [], "digitaciones": "según pieza", "compases": 0, "tempo": 0, "mano": "D", "nota": "Aplicar técnica a música real"}
+        ]
+      }
+    ]
+  },
+  "guitarra": {
+    "semanas": [
+      {
+        "semana": 1,
+        "titulo": "Drop 2 Voicings - Maj7, m7, Dom7, m7b5 (Alexander Cap. 1-4)",
+        "ejercicios": [
+          {"num": 1, "nombre": "Drop 2 Maj7 - 6ta cuerda raíz (Do, Sol, Re, La, Mi)", "notas": ["C4","E4","G4","B4"], "digitaciones": "8-7-9-9 (x-8-7-9-9-x)", "compases": 4, "tempo": 60, "traste": 8, "cuerdas": [6,4,3,2]},
+          {"num": 2, "nombre": "Drop 2 Maj7 - 5ta cuerda raíz (Fa, Sib, Eb, Ab, Db)", "notas": ["F3","A3","C4","E4"], "digitaciones": "8-7-9-9 (8-x-7-9-9-x)", "compases": 4, "tempo": 60, "traste": 8, "cuerdas": [5,4,3,2]},
+          {"num": 3, "nombre": "Drop 2 m7 - 6ta cuerda raíz", "notas": ["C4","Eb4","G4","Bb4"], "digitaciones": "8-6-8-8 (x-8-6-8-8-x)", "compases": 4, "tempo": 60, "traste": 8, "cuerdas": [6,4,3,2]},
+          {"num": 4, "nombre": "Drop 2 Dom7 - 6ta cuerda raíz", "notas": ["C4","E4","G4","Bb4"], "digitaciones": "8-7-8-8 (x-8-7-8-8-x)", "compases": 4, "tempo": 60, "traste": 8, "cuerdas": [6,4,3,2]},
+          {"num": 5, "nombre": "Drop 2 m7b5 - 6ta cuerda raíz", "notas": ["C4","Eb4","Gb4","Bb4"], "digitaciones": "8-6-7-8 (x-8-6-7-8-x)", "compases": 4, "tempo": 60, "traste": 8, "cuerdas": [6,4,3,2]}
+        ]
+      },
+      {
+        "semana": 2,
+        "titulo": "Drop 2 Voicings - 5ta cuerda raíz + ciclos (Alexander Cap. 5-6)",
+        "ejercicios": [
+          {"num": 6, "nombre": "Drop 2 m7 - 5ta cuerda raíz", "notas": ["F3","Ab3","C4","Eb4"], "digitaciones": "8-6-8-8 (8-x-6-8-8-x)", "compases": 4, "tempo": 60, "traste": 8, "cuerdas": [5,4,3,2]},
+          {"num": 7, "nombre": "Drop 2 Dom7 - 5ta cuerda raíz", "notas": ["F3","A3","C4","Eb4"], "digitaciones": "8-7-8-8 (8-x-7-8-8-x)", "compases": 4, "tempo": 60, "traste": 8, "cuerdas": [5,4,3,2]},
+          {"num": 8, "nombre": "Ciclo quintas Maj7 Drop 2 (Do -> Fa -> Sib -> Eb...)", "notas": ["C4","E4","G4","B4","F3","A3","C4","E4","Bb3","D4","F4","A4"], "digitaciones": "mover forma por diapasón", "compases": 12, "tempo": 60, "traste": 0, "cuerdas": [6,4,3,2]},
+          {"num": 9, "nombre": "Ciclo quintas m7 Drop 2", "notas": ["C4","Eb4","G4","Bb4","F3","Ab3","C4","Eb4","Bb3","Db4","F4","Ab4"], "digitaciones": "mover forma por diapasón", "compases": 12, "tempo": 60, "traste": 0, "cuerdas": [6,4,3,2]},
+          {"num": 10, "nombre": "Ciclo quintas Dom7 Drop 2", "notas": ["C4","E4","G4","Bb4","F3","A3","C4","Eb4","Bb3","D4","F4","Ab4"], "digitaciones": "mover forma por diapasón", "compases": 12, "tempo": 60, "traste": 0, "cuerdas": [6,4,3,2]}
+        ]
+      },
+      {
+        "semana": 3,
+        "titulo": "Drop 3 Voicings + Chord Tone Soloing (Alexander Cap. 13-17)",
+        "ejercicios": [
+          {"num": 11, "nombre": "Drop 3 Maj7 - 6ta cuerda raíz", "notas": ["C3","G3","B3","E4"], "digitaciones": "8-7-9-9 (8-x-7-9-9-x)", "compases": 4, "tempo": 60, "traste": 8, "cuerdas": [6,5,4,3]},
+          {"num": 12, "nombre": "Drop 3 m7 - 6ta cuerda raíz", "notas": ["C3","G3","Bb3","Eb4"], "digitaciones": "8-7-8-8 (8-x-7-8-8-x)", "compases": 4, "tempo": 60, "traste": 8, "cuerdas": [6,5,4,3]},
+          {"num": 13, "nombre": "Chord Tone Soloing - Arpegios Maj7 (1-3-5-7)", "notas": ["C4","E4","G4","B4","G4","E4","C4"], "digitaciones": "8-10-12-13 (cuerda 1)", "compases": 4, "tempo": 80, "traste": 8, "cuerdas": [1]},
+          {"num": 14, "nombre": "Chord Tone Soloing - Arpegios m7 (1-b3-5-b7)", "notas": ["C4","Eb4","G4","Bb4","G4","Eb4","C4"], "digitaciones": "8-11-13-14 (cuerda 1)", "compases": 4, "tempo": 80, "traste": 8, "cuerdas": [1]},
+          {"num": 15, "nombre": "Chord Tone Soloing - Arpegios Dom7 (1-3-5-b7)", "notas": ["C4","E4","G4","Bb4","G4","E4","C4"], "digitaciones": "8-10-12-14 (cuerda 1)", "compases": 4, "tempo": 80, "traste": 8, "cuerdas": [1]}
+        ]
+      },
+      {
+        "semana": 4,
+        "titulo": "Extensiones 9, 11, 13 + Alteraciones (Alexander Cap. 7-11)",
+        "ejercicios": [
+          {"num": 16, "nombre": "Maj9 - añadir 9na a Drop 2 Maj7", "notas": ["C4","E4","G4","B4","D5"], "digitaciones": "8-7-9-9-10 (x-8-7-9-9-10)", "compases": 4, "tempo": 60, "traste": 8, "cuerdas": [6,4,3,2,1]},
+          {"num": 17, "nombre": "Dom9 - añadir 9na a Drop 2 Dom7", "notas": ["C4","E4","G4","Bb4","D5"], "digitaciones": "8-7-8-8-10 (x-8-7-8-8-10)", "compases": 4, "tempo": 60, "traste": 8, "cuerdas": [6,4,3,2,1]},
+          {"num": 18, "nombre": "m9 - añadir 9na a Drop 2 m7", "notas": ["C4","Eb4","G4","Bb4","D5"], "digitaciones": "8-6-8-8-10 (x-8-6-8-8-10)", "compases": 4, "tempo": 60, "traste": 8, "cuerdas": [6,4,3,2,1]},
+          {"num": 19, "nombre": "Alteraciones Dom7: b9, #9, #11, b13", "notas": ["C4","E4","G4","Bb4","Db5","D#5","F#5","Ab5"], "digitaciones": "modificar 5ta/9na/11va/13va", "compases": 8, "tempo": 60, "traste": 8, "cuerdas": [6,4,3,2,1]},
+          {"num": 20, "nombre": "II-V-I con extensiones (Do mayor)", "notas": ["D4","F4","A4","C5","E5","G4","B4","D5","F5","Ab5","C4","E4","G4","B4","D5"], "digitaciones": "Dm9-G13b9-Cmaj9", "compases": 8, "tempo": 60, "traste": 5, "cuerdas": [6,4,3,2,1]}
+        ]
+      },
+      {
+        "semana": 5,
+        "titulo": "Ciclos de quintas completos + estándares (Alexander Cap. 18)",
+        "ejercicios": [
+          {"num": 21, "nombre": "Ciclo quintas Maj7 todos los acordes", "notas": [], "digitaciones": "Drop 2 6ta y 5ta cuerda", "compases": 24, "tempo": 60, "traste": 0, "cuerdas": [6,4,3,2], "nota": "Do-Fa-Sib-Eb-Ab-Db-Gb-B-E-La-Re-Sol-Do"},
+          {"num": 22, "nombre": "Ciclo quintas m7 todos los acordes", "notas": [], "digitaciones": "Drop 2 6ta y 5ta cuerda", "compases": 24, "tempo": 60, "traste": 0, "cuerdas": [6,4,3,2], "nota": "Do-Fa-Sib-Eb-Ab-Db-Gb-B-E-La-Re-Sol-Do"},
+          {"num": 23, "nombre": "Ciclo quintas Dom7 todos los acordes", "notas": [], "digitaciones": "Drop 2 6ta y 5ta cuerda", "compases": 24, "tempo": 60, "traste": 0, "cuerdas": [6,4,3,2], "nota": "Do-Fa-Sib-Eb-Ab-Db-Gb-B-E-La-Re-Sol-Do"},
+          {"num": 24, "nombre": "Autumn Leaves - acordes con extensiones", "notas": [], "digitaciones": "Am7-D7-Gmaj7-Cmaj7-F#m7b5-B7-Em7", "compases": 32, "tempo": 120, "traste": 0, "cuerdas": [6,4,3,2], "nota": "Estándar jazz - aplicar voicings aprendidos"},
+          {"num": 25, "nombre": "Blue Bossa - acordes con extensiones", "notas": [], "digitaciones": "Cm7-Fm7-Bb7-Ebmaj7-Am7b5-D7b9-Gm7", "compases": 32, "tempo": 120, "traste": 0, "cuerdas": [6,4,3,2], "nota": "Estándar jazz menor"}
+        ]
+      },
+      {
+        "semana": 6,
+        "titulo": "Gypsy Picking - La Pompe + Rest Stroke (Horowitz/Wrembel)",
+        "ejercicios": [
+          {"num": 26, "nombre": "La Pompe - ritmo base (negra + corchea + corchea)", "notas": ["C4","G4","C5","E5","G5","C6"], "digitaciones": "acorde Do mayor abierto + mute", "compases": 8, "tempo": 180, "traste": 0, "cuerdas": "todas", "nota": "Golpe abajo en 1 y 3, arriba muteado en 2 y 4"},
+          {"num": 27, "nombre": "Rest Stroke - escala Do mayor 1 octava", "notas": ["C4","D4","E4","F4","G4","A4","B4","C5","B4","A4","G4","F4","E4","D4","C4"], "digitaciones": "dedo índice/medio alternado, apoyo en cuerda siguiente", "compases": 4, "tempo": 100, "traste": 0, "cuerdas": [2,1], "nota": "Técnica Django: golpe de apoyo (rest stroke)"},
+          {"num": 28, "nombre": "Rest Stroke - arpegio Dom7 (Mi7)", "notas": ["E4","G#4","B4","D5","B4","G#4","E4"], "digitaciones": "pulgar + índice/medio", "compases": 4, "tempo": 120, "traste": 0, "cuerdas": [3,2,1], "nota": "Patrón gypsy: pulgar abajo, dedos arriba"},
+          {"num": 29, "nombre": "Minor Swing - ritmo + solo 8 compases", "notas": ["Am6","Dm6","E7","Am6"], "digitaciones": "La Pompe + rest stroke", "compases": 16, "tempo": 200, "traste": 0, "cuerdas": "todas", "nota": "Estándar gypsy jazz - A menor"},
+          {"num": 30, "nombre": "Nuages - ritmo + tema", "notas": ["Gm6","Cm6","D7","Gm6"], "digitaciones": "La Pompe + rest stroke", "compases": 16, "tempo": 160, "traste": 0, "cuerdas": "todas", "nota": "Django Reinhardt - G menor"}
+        ]
+      },
+      {
+        "semana": 7,
+        "titulo": "Gypsy Picking - Arpegios Django + enarmonías (Horowitz Cap. avanzado)",
+        "ejercicios": [
+          {"num": 31, "nombre": "Arpegio Dom7 enarmónico (Do7 = Mi7b5)", "notas": ["C4","E4","G4","Bb4","E4","G4","Bb4","C5"], "digitaciones": "rest stroke", "compases": 4, "tempo": 140, "traste": 0, "cuerdas": [3,2,1], "nota": "Mismo acorde, función distinta"},
+          {"num": 32, "nombre": "Arpegio m6 (La menor 6ta)", "notas": ["A4","C5","E5","F#5","E5","C5","A4"], "digitaciones": "rest stroke", "compases": 4, "tempo": 140, "traste": 0, "cuerdas": [3,2,1], "nota": "Sonido gypsy característico"},
+          {"num": 33, "nombre": "Diminished 7 arpegio (simétrico)", "notas": ["C4","Eb4","Gb4","A4","C5","Eb5","Gb5","A5"], "digitaciones": "rest stroke, mover 3 trastes", "compases": 8, "tempo": 160, "traste": 0, "cuerdas": [3,2,1], "nota": "Cada 3 trastes = mismo acorde"},
+          {"num": 34, "nombre": "Djangology - tema completo", "notas": [], "digitaciones": "tema + solo 32 compases", "compases": 32, "tempo": 220, "traste": 0, "cuerdas": "todas", "nota": "Estándar gypsy - aplicar todo aprendido"},
+          {"num": 35, "nombre": "Belleville - tema completo", "notas": [], "digitaciones": "tema + solo 32 compases", "compases": 32, "tempo": 240, "traste": 0, "cuerdas": "todas", "nota": "Django Reinhardt - tempo rápido"}
+        ]
+      },
+      {
+        "semana": 8,
+        "titulo": "Improvisación gypsy - vocabulario + fraseo",
+        "ejercicios": [
+          {"num": 36, "nombre": "Licks Django - patrón 1 (Mi menor)", "notas": ["E5","G5","A5","B5","D6","E6","D6","B5","A5","G5","E5"], "digitaciones": "rest stroke", "compases": 4, "tempo": 180, "traste": 0, "cuerdas": [1], "nota": "Patrón cromático descendente"},
+          {"num": 37, "nombre": "Licks Django - patrón 2 (La menor 6ta)", "notas": ["A5","C6","E6","F#6","E6","C6","A5"], "digitaciones": "rest stroke", "compases": 4, "tempo": 180, "traste": 0, "cuerdas": [1], "nota": "Sonido m6 característico"},
+          {"num": 38, "nombre": "Enclosures (cromatismos objetivo)", "notas": ["D5","Eb5","E5","G5","F#5","G5","B5","A5","C6"], "digitaciones": "rest stroke", "compases": 4, "tempo": 160, "traste": 0, "cuerdas": [1], "nota": "Acercamiento semitono arriba/abajo a nota objetivo"},
+          {"num": 39, "nombre": "Solo sobre Rhythm Changes (Si bemol)", "notas": [], "digitaciones": "vocabulario Django", "compases": 32, "tempo": 200, "traste": 0, "cuerdas": "todas", "nota": "Aplicar licks + enclosures + arpegios"},
+          {"num": 40, "nombre": "Solo sobre All of Me (Do mayor)", "notas": [], "digitaciones": "vocabulario Django", "compases": 32, "tempo": 180, "traste": 0, "cuerdas": "todas", "nota": "Estándar - cambios mayores"}
+        ]
+      },
+      {
+        "semana": 9,
+        "titulo": "Repertorio gypsy jazz + mantenimiento",
+        "ejercicios": [
+          {"num": 41, "nombre": "Repertorio: 5 estándares gypsy (Minor Swing, Nuages, Djangology, Belleville, Coquette)", "notas": [], "digitaciones": "tema + solo", "compases": 0, "tempo": 0, "traste": 0, "cuerdas": "todas", "nota": "Rotar 1 por día, tocar tema + 2 coros solo"},
+          {"num": 42, "nombre": "Rutina diaria 20 min: La Pompe 5 min + escalas rest stroke 5 min + arpegios 5 min + lick 5 min", "notas": [], "digitaciones": "ver arriba", "compases": 0, "tempo": 180, "traste": 0, "cuerdas": "todas", "nota": "Cobertura completa técnica gypsy"},
+          {"num": 43, "nombre": "Ciclo quintas todos los acordes gypsy (Maj6, m6, Dom7, m7b5, dim7)", "notas": [], "digitaciones": "voicings gypsy", "compases": 0, "tempo": 120, "traste": 0, "cuerdas": "todas", "nota": "Voicings: 6/9, m6, 13, 7b9, dim7"},
+          {"num": 44, "nombre": "Transcripción: 1 solo Django por semana (ear training)", "notas": [], "digitaciones": "a oído", "compases": 0, "tempo": 0, "traste": 0, "cuerdas": "todas", "nota": "Aprender de memoria, tocar con grabación"},
+          {"num": 45, "nombre": "Composición: 1 tema gypsy original por mes", "notas": [], "digitaciones": "AABA 32 compases", "compases": 32, "tempo": 180, "traste": 0, "cuerdas": "todas", "nota": "Forma estándar, cambios típicos gypsy"}
+        ]
+      }
+    ]
+  }
+}

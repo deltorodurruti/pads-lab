@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Pads Lab</title>
+<style>
+/* Pads Lab: superficie de aparato. El único color fuerte es la luz de cada pad
+   (los colores reales del perfil del KeyLab); la interfaz alrededor es gris y callada. */
+:root{
+  --chasis:#131417;      /* fondo de la página */
+  --placa:#1b1c20;       /* paneles */
+  --goma:#24262b;        /* pad apagado, controles */
+  --goma-alta:#2d2f35;
+  --linea:#2f3137;
+  --linea-fuerte:#41444b;
+  --tinta:#ecebe6;
+  --tinta-2:#a3a5ab;
+  --tinta-3:#6c6e75;
+  --ambar:#e9b44c;       /* LED de estado: selección y acción principal */
+  --ambar-fondo:#3a2f17;
+  --ok:#62d98b;
+  --error:#ff7a66;
+
+  /* nombres que usan las demás vistas (Instrumentos, Mezcla, Ejercicios) */
+  --bg:var(--chasis);--bg-elev:var(--placa);--bg-surface:var(--goma);--bg-card:var(--placa);
+  --border:var(--linea);--border-strong:var(--linea-fuerte);
+  --fg:var(--tinta);--fg-muted:var(--tinta-2);--fg-dim:var(--tinta-3);
+  --accent:var(--ambar);--accent-bg:var(--ambar-fondo);
+  --playing:var(--ok);--playing-bg:#15301f;--recording:var(--error);--warning:var(--ambar);--warning-bg:var(--ambar-fondo);
+  --muted:#55575e;
+
+  --font-sans:-apple-system,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  --font-mono:"SF Mono",Menlo,monospace;
+  --topbar-h:60px;--bottombar-h:40px;
+  --radio:10px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--chasis);color:var(--tinta);font:15px/1.5 var(--font-sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select{font:inherit;color:var(--tinta);background:var(--goma);border:1px solid var(--linea);padding:7px 10px;border-radius:8px}
+select{appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3a5ab' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:14px}
+:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
+.muted{color:var(--tinta-2)}
+[hidden],.hidden{display:none !important}
+
+.app{display:grid;grid-template-rows:var(--topbar-h) minmax(0,1fr) var(--bottombar-h);height:100vh}
+
+/* ---------- barra superior ---------- */
+.topbar{display:grid;grid-template-columns:minmax(120px,1fr) auto minmax(120px,1fr);align-items:center;gap:20px;padding:0 24px;background:var(--placa);border-bottom:1px solid var(--linea)}
+.marca{font-weight:650;font-size:17px;letter-spacing:-.01em}
+.tabs{display:flex;gap:2px;background:var(--chasis);border:1px solid var(--linea);border-radius:10px;padding:3px}
+.tab{padding:6px 16px;border-radius:7px;color:var(--tinta-2);font-size:14px;font-weight:500}
+.tab:hover{color:var(--tinta)}
+.tab.active{background:var(--goma-alta);color:var(--tinta)}
+.topbar-status{justify-self:end;text-align:right;min-width:0}
+.estado-live{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:13px;font-weight:500}
+.estado-detalle{font-size:12px;color:var(--tinta-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0}
+.status-dot.connected,.status-dot.active{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+
+/* ---------- área de trabajo ---------- */
+.main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.workspace{overflow:auto;padding:24px 32px;min-width:0}
+.workspace>section{max-width:1360px;margin-left:auto;margin-right:auto}
+
+/* ---------- vista Pads ---------- */
+.pads-view{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px}
+.pads-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.pads-head h1{font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+.pad-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tono-sel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tinta-2)}
+.campo{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tinta-2)}
+.campo select{min-width:132px;color:var(--tinta)}
+
+.paleta{flex-shrink:0;padding:5px 12px;border:1px solid var(--linea);border-radius:999px;font-size:13px;color:var(--tinta-2);white-space:nowrap}
+.paleta:hover{color:var(--tinta);border-color:var(--linea-fuerte)}
+.paleta[aria-pressed=true]{color:var(--chasis);background:var(--tinta);border-color:var(--tinta)}
+
+/* la placa: los 8 pads como en el teclado */
+.deck{background:linear-gradient(180deg,#1d1e22,#18191c);border:1px solid var(--linea);border-radius:18px;padding:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.pads-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fila-nombre{grid-column:1/-1;font-size:12px;color:var(--tinta-3);margin:-4px 0 -6px 2px}
+.fila-nombre:not(:first-child){margin-top:4px}
+
+.pad-musical{--pad-rgb:127,127,127;position:relative;aspect-ratio:1/1;max-height:200px;border-radius:12px;
+  background:radial-gradient(130% 100% at 50% 100%,rgba(var(--pad-rgb),.34),rgba(var(--pad-rgb),.06) 75%),var(--goma);
+  border:1px solid rgba(var(--pad-rgb),.45);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.4);
+  transition:background-color 120ms,box-shadow 160ms,border-color 120ms}
+.pad-musical:hover{border-color:rgba(var(--pad-rgb),.8)}
+.pad-musical.selected{outline:2px solid var(--tinta);outline-offset:3px}
+.pad-musical.playing{background:radial-gradient(110% 90% at 50% 40%,rgba(var(--pad-rgb),1),rgba(var(--pad-rgb),.78));border-color:rgba(var(--pad-rgb),1);
+  box-shadow:0 0 28px -4px rgba(var(--pad-rgb),.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.pad-cara{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:12px 14px;border-radius:12px}
+.pad-num{font:600 13px var(--font-mono);color:rgba(var(--pad-rgb),.95)}
+.pad-nombre{font-size:18px;font-weight:600;line-height:1.2;letter-spacing:-.01em;padding-right:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pad-musical.playing .pad-num,.pad-musical.playing .pad-nombre{color:#111}
+.pad-btn-play{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);color:var(--tinta)}
+.pad-btn-play svg{width:14px;height:14px}
+.pad-btn-play:hover:not(:disabled){background:rgba(0,0,0,.55)}
+.pad-btn-play:disabled{opacity:.3;cursor:not-allowed}
+.pad-musical.playing .pad-btn-play{background:rgba(0,0,0,.75)}
+.pad-status{min-height:22px;margin-top:12px;font-size:13px;color:var(--tinta-2)}
+.pad-status.pendiente{color:var(--ambar)}
+
+.pad-modo{font-size:12px;color:var(--tinta-2)}
+.pad-musical.selected .pad-modo{color:var(--tinta)}
+.estilos{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px;font-size:13px}
+.pads-filtros{display:flex;flex-direction:column;gap:8px;padding:12px 18px;border-bottom:1px solid var(--linea)}
+.pads-filtros .modos{display:flex;gap:6px;flex-wrap:wrap}
+.son-play{width:30px;height:30px;border-radius:50%;background:var(--goma);color:var(--tinta);font-size:12px}
+.son-play:hover{background:var(--goma-alta)}
+.son-desc{display:block;font-size:12px;color:var(--tinta-3)}
+.faders{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;background:var(--placa);border:1px solid var(--linea);border-radius:14px;padding:18px}
+.faders:empty{display:none}
+.guitarra-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
+.guitarra-tarjeta{display:flex;flex-direction:column;gap:8px;background:var(--placa);border:1px solid var(--linea);border-radius:12px;padding:16px}
+.guitarra-tarjeta h3{font-size:16px;font-weight:600}
+.guitarra-tarjeta p{font-size:13px}
+.guitarra-tarjeta .btn{align-self:flex-start;margin-top:auto}
+.fader{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.fader.sin-pista{opacity:.55}
+.fader-num{font:600 13px var(--font-mono);color:var(--tinta-2)}
+.fader-valor{font-size:13px;font-variant-numeric:tabular-nums}
+.fader-barra{writing-mode:vertical-lr;direction:rtl;height:220px;width:28px;accent-color:var(--ambar)}
+.fader-pista{width:100%;font-size:12px}
+.fader-pista.fijo{text-align:center;color:var(--tinta-2)}
+@media (max-width:900px){.faders{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* panel del pad elegido */
+.pad-inspector{align-self:stretch;height:0;min-height:100%;background:var(--placa);border:1px solid var(--linea);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.insp-cabeza{padding:18px 18px 16px;border-bottom:1px solid var(--linea)}
+.insp-pad{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tinta-2)}
+.insp-led{width:10px;height:10px;border-radius:3px;background:rgb(var(--pad-rgb));box-shadow:0 0 8px rgba(var(--pad-rgb),.8)}
+.insp-cabeza h2{font-size:22px;font-weight:650;letter-spacing:-.015em;margin:6px 0 4px;line-height:1.2}
+.insp-cabeza p{font-size:14px;color:var(--tinta-2)}
+.insp-acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.insp-lista-titulo{padding:14px 18px 6px;font-size:13px;font-weight:600;color:var(--tinta-2)}
+.sonidos{overflow:auto;padding:0 8px 10px;min-height:0;flex:1}
+.son{display:grid;grid-template-columns:32px minmax(0,1fr) 28px;align-items:center;gap:6px;padding:4px;border-radius:9px}
+.son:hover{background:var(--goma)}
+.son[aria-current=true]{background:var(--goma-alta)}
+.son-usar{text-align:left;padding:5px 4px;min-width:0}
+.son-nombre{display:block;font-size:14px;font-weight:550}
+.son[aria-current=true] .son-nombre::after{content:" · en el pad";font-weight:400;color:var(--ambar);font-size:12px}
+.son-desc{display:block;font-size:12.5px;color:var(--tinta-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.escuchar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--goma);border:1px solid var(--linea);color:var(--tinta-2)}
+.escuchar svg{width:12px;height:12px}
+.escuchar:hover{color:var(--tinta);border-color:var(--linea-fuerte)}
+.escuchar[aria-pressed=true]{background:var(--tinta);color:var(--chasis);border-color:var(--tinta)}
+.escuchar[aria-busy=true]{opacity:.6}
+.fav{width:28px;height:28px;color:var(--tinta-3);font-size:15px}
+.fav:hover,.fav[aria-pressed=true]{color:var(--ambar)}
+.nota-audio{padding:0 18px 12px;font-size:12px;color:var(--tinta-3)}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;border:1px solid var(--linea-fuerte);background:var(--goma);border-radius:8px;font-size:14px;font-weight:550;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--goma-alta)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:var(--ambar);border-color:var(--ambar);color:#1c1608}
+.btn.primary:hover:not(:disabled){background:#f2c466}
+.btn.small{padding:5px 12px;font-size:12.5px}
+.btn.icon{width:36px;height:36px;padding:0}
+.btn.icon.small{width:30px;height:30px}
+.btn svg{width:16px;height:16px}
+
+/* ---------- otras vistas (heredan los mismos tokens) ---------- */
+.section-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.section-title{font-size:26px;font-weight:650;letter-spacing:-.02em}
+.intro{color:var(--tinta-2);margin:0 0 16px;font-size:14px}
+.search-input{width:100%;padding:8px 12px;border:1px solid var(--linea);background:var(--goma);border-radius:8px}
+/* ---------- Sonidos y Teclado ---------- */
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;background:var(--goma);color:var(--tinta-2)}
+.filtros{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.filtros .search-input{width:280px;flex:1 1 220px;max-width:360px}
+.filtros .campo select{min-width:0;max-width:200px}
+.paleta[aria-pressed=true]:hover{color:var(--chasis)}
+.mensaje{margin:0 0 14px;font-size:14px;color:var(--tinta-2)}
+.mensaje.error{color:var(--error)}
+.secciones{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tarjeta{display:flex;flex-direction:column;gap:8px;padding:14px;background:var(--placa);border:1px solid var(--linea);border-radius:12px;min-width:0}
+.tarjeta:hover{border-color:var(--linea-fuerte)}
+.tarjeta-cabeza{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tarjeta-nombre{font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.005em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tarjeta-sub{font-size:12.5px;color:var(--tinta-3);overflow-wrap:anywhere}
+.etiquetas{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.tarjeta-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
+.tarjeta-nota{font-size:12.5px;color:var(--tinta-3)}
+
+.modos{display:flex;gap:6px;flex-wrap:wrap}
+.aviso{margin:0 0 14px;padding:9px 14px;border-radius:8px;background:var(--ambar-fondo);color:#f3dcae;font-size:14px}
+.kb-caja{background:linear-gradient(180deg,#1d1e22,#18191c);border:1px solid var(--linea);border-radius:18px;padding:18px 22px 14px;margin-bottom:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.kb-bandas{display:grid;gap:4px;margin-bottom:6px}
+.kb-fila{position:relative;height:22px}
+.kb-banda{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 10px;border-radius:5px;font-size:12px;font-weight:600;color:var(--chasis);white-space:nowrap;overflow:hidden}
+.kb-banda[data-parte=A]{background:var(--ambar)}
+.kb-banda[data-parte=B]{background:var(--ok)}
+.kb{position:relative;height:136px;border-radius:4px 4px 8px 8px;overflow:hidden;cursor:pointer;background:#0b0c0e;border-top:6px solid #0b0c0e;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.kb[aria-disabled=true]{cursor:default}
+.kb-tecla{position:absolute;top:0;bottom:0;box-sizing:border-box;background:linear-gradient(180deg,#e9e6de 0%,#f7f5ef 70%,#dcd8ce 100%);border:1px solid #8f8c84;border-top:0;border-radius:0 0 5px 5px}
+.kb-tecla.negra{bottom:37%;z-index:2;border:0;border-radius:0 0 3px 3px;background:linear-gradient(180deg,#141518 0%,#2a2c31 88%,#3a3d43 100%);box-shadow:0 3px 4px rgba(0,0,0,.55)}
+.kb-tecla:not(.negra)::after{content:"";position:absolute;left:3px;right:3px;bottom:5px;height:4px;border-radius:2px}
+.kb-tecla[data-parte=A]::after{background:var(--ambar)}
+.kb-tecla[data-parte=B]::after{background:var(--ok)}
+.kb-tecla[data-parte=AB]::after{background:linear-gradient(90deg,var(--ambar) 50%,var(--ok) 50%)}
+.kb-corte{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;z-index:3;background:var(--ok);box-shadow:0 0 8px var(--ok);pointer-events:none}
+.kb:focus-visible{outline-offset:4px}
+.kb-escala{position:relative;height:20px;margin-top:8px;font-size:12px;color:var(--tinta-3)}
+.kb-nota{position:absolute;top:0;white-space:nowrap}
+.kb-nota:last-child{transform:translateX(-100%)}
+.kb-texto{margin-top:6px;font-size:13px;color:var(--tinta-2)}
+.partes{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:18px}
+.parte{background:var(--placa);border:1px solid var(--linea);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.parte h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.parte h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--ambar)}
+.parte[data-parte=B] h3::before{background:var(--ok)}
+.parte .campo{flex-direction:column;align-items:stretch;gap:6px}
+.parte-nota:empty{display:none}
+.parte .campo select{flex:0 0 auto;width:100%;min-width:0}
+.parte-nota{font-size:12.5px;color:var(--tinta-3);overflow-wrap:anywhere}
+.parte-elegir{display:flex;gap:10px;flex-wrap:wrap}
+.parte-elegir .campo{flex:1 1 200px;min-width:0}
+.parte-elegir .campo select{flex:1 1 auto;min-width:0;width:100%}
+.parte-sonido{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.parte-sonido strong{font-weight:600;overflow-wrap:anywhere}
+.forzar{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--tinta)}
+.forzar input{width:auto;accent-color:var(--ambar)}
+.acciones{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.acciones-texto{font-size:13px;color:var(--tinta-2)}
+.acciones-texto.error{color:var(--error)}
+.acciones-texto:empty{display:none}
+
+.card-title{font-size:15px;font-weight:600}.card-sub{font-size:12.5px;color:var(--tinta-3)}
+
+.exercise-panel{background:var(--placa);border:1px solid var(--linea);border-radius:14px;padding:20px}
+.exercise-header{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.exercise-select label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--tinta-2)}
+.exercise-select select{min-width:220px;color:var(--tinta)}
+.exercise-diagram{margin-top:12px;color:var(--tinta-2)}
+
+/* ---------- barra inferior y registro ---------- */
+.bottombar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 16px 0 24px;background:var(--placa);border-top:1px solid var(--linea)}
+.status-info{display:flex;align-items:center;gap:20px;font-size:12px;color:var(--tinta-3)}
+.status-item{display:flex;align-items:center;gap:7px}
+.bottombar .btn.icon{width:30px;height:30px;border:0;background:transparent;color:var(--tinta-2)}
+.log-panel{position:fixed;right:12px;bottom:calc(var(--bottombar-h) + 8px);width:min(520px,90vw);max-height:40vh;display:flex;flex-direction:column;background:var(--placa);border:1px solid var(--linea-fuerte);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);z-index:30}
+.log-header{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;border-bottom:1px solid var(--linea);font-size:13px}
+.log-content{overflow:auto;padding:8px 14px;font:12px/1.6 var(--font-mono);color:var(--tinta-2)}
+.log-error{color:var(--error)}
+
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--linea-fuerte);border-radius:6px;border:2px solid var(--chasis)}
+
+@media (max-width:1180px){
+  .pads-view{grid-template-columns:minmax(0,1fr)}
+  .pad-inspector{height:auto;min-height:0;max-height:none}
+  .sonidos{max-height:none}
+}
+@media (max-width:900px){
+  .kb-escala{font-size:11px}
+}
+@media (max-width:720px){
+  .workspace{padding:16px}
+  .pads-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topbar{grid-template-columns:1fr auto;padding:0 12px}
+  .topbar-status{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar" role="banner">
+    <div class="marca">Pads Lab</div>
+
+    <nav class="tabs" aria-label="Vistas principales" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-pads" data-panel="pads">Pads</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-teclado" data-panel="teclado">Teclado</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-sonidos" data-panel="sonidos">Sonidos</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-guitarra" data-panel="guitarra">Guitarra</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-knobs" data-panel="knobs">Faders</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-ejercicios" data-panel="ejercicios">Ejercicios</button>
+    </nav>
+
+    <div class="topbar-status">
+      <div class="estado-live"><span class="status-dot" id="live-status-dot" aria-hidden="true"></span><span id="live-status-txt">Comprobando Live…</span></div>
+      <div class="estado-detalle" id="instrument-source"></div>
+    </div>
+  </header>
+
+  <div class="main">
+    <main class="workspace" role="main">
+
+      <!-- PADS -->
+      <section id="panel-pads" class="pads-view" role="tabpanel" aria-labelledby="pads-title">
+        <div class="pads-main">
+          <div class="pads-head">
+            <h1 id="pads-title">Pads</h1>
+            <div class="pad-toolbar">
+              <label class="tono-sel" title="Los fondos se suben o bajan solos a este tono; ritmos y golpes no se tocan">Tono de los fondos
+                <select id="pads-tono"></select></label>
+              <button class="btn primary" id="apply-pads-live" type="button">Aplicar a los pads</button>
+            </div>
+          </div>
+          <p class="intro">Elige un pad y, a la derecha, el sonido que quieras: fondos que suenan siempre, ritmos de batería, golpes o efectos. En el KeyLab cada pad prende o apaga su sonido, y todos pueden sonar juntos.</p>
+          <div class="modos estilos" id="pads-estilos" role="group" aria-label="Estilos: llenan los ocho pads"></div>
+          <div class="deck">
+            <div class="pads-grid" id="pads-grid" aria-label="Ocho pads"></div>
+          </div>
+          <p class="pad-status" role="status" id="pad-status">Cargando sonidos…</p>
+        </div>
+        <aside class="pad-inspector" id="pad-inspector" aria-label="Sonido del pad elegido"></aside>
+      </section>
+
+      <!-- TECLADO -->
+      <section id="panel-teclado" role="tabpanel" aria-labelledby="teclado-title" hidden>
+        <div class="section-header">
+          <h2 id="teclado-title" class="section-title">Teclado</h2>
+          <div class="modos" role="group" aria-label="Modo del teclado">
+            <button class="paleta" type="button" id="teclado-modo-una" aria-pressed="true">Una parte</button>
+            <button class="paleta" type="button" id="teclado-modo-dividir" aria-pressed="false">Dividir</button>
+            <button class="paleta" type="button" id="teclado-modo-superponer" aria-pressed="false">Superponer</button>
+          </div>
+        </div>
+        <p class="intro" id="teclado-explica"></p>
+        <p class="aviso" id="teclado-aviso" role="status" hidden></p>
+
+        <div class="kb-caja">
+          <div class="kb-bandas" id="teclado-bandas" aria-hidden="true"></div>
+          <div class="kb" id="teclado-dibujo" role="slider" tabindex="-1" aria-label="Corte del teclado: primera tecla de la Parte B"
+               aria-orientation="horizontal" aria-valuemin="37" aria-valuemax="96" aria-valuenow="60" aria-disabled="true"></div>
+          <div class="kb-escala" id="teclado-escala" aria-hidden="true"></div>
+          <p class="kb-texto" id="teclado-corte" role="status"></p>
+        </div>
+
+        <div class="partes">
+          <div class="parte" id="teclado-parte-a" data-parte="A">
+            <h3>Parte A <span class="muted" id="teclado-lado-a"></span></h3>
+            <label class="campo">Pista <select id="teclado-pista-a"></select></label>
+            <p class="parte-nota" id="teclado-reemplaza-a"></p>
+            <div class="parte-elegir">
+              <label class="campo">Familia <select id="teclado-familia-a"></select></label>
+              <label class="campo">Sonido <select id="teclado-elegir-sonido-a"></select></label>
+            </div>
+            <div class="parte-sonido"><span class="muted">Elegido</span> <strong id="teclado-sonido-a"></strong>
+              <button class="btn small" type="button" id="teclado-elegir-a">Buscar en Sonidos</button></div>
+          </div>
+          <div class="parte" id="teclado-parte-b" data-parte="B">
+            <h3>Parte B <span class="muted" id="teclado-lado-b"></span></h3>
+            <label class="campo">Pista <select id="teclado-pista-b"></select></label>
+            <p class="parte-nota" id="teclado-reemplaza-b"></p>
+            <p class="parte-nota" id="teclado-aviso-b" role="status"></p>
+            <label class="forzar" id="teclado-forzar-caja" hidden><input type="checkbox" id="teclado-forzar"> Usar igual</label>
+            <div class="parte-elegir">
+              <label class="campo">Familia <select id="teclado-familia-b"></select></label>
+              <label class="campo">Sonido <select id="teclado-elegir-sonido-b"></select></label>
+            </div>
+            <div class="parte-sonido"><span class="muted">Elegido</span> <strong id="teclado-sonido-b"></strong>
+              <button class="btn small" type="button" id="teclado-elegir-b">Buscar en Sonidos</button></div>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button class="btn primary" type="button" id="teclado-aplicar" aria-describedby="teclado-motivo" disabled>Aplicar al teclado</button>
+          <button class="btn" type="button" id="teclado-deshacer" hidden>Deshacer</button>
+          <button class="btn small" type="button" id="teclado-releer">Releer Live</button>
+          <p class="acciones-texto" id="teclado-motivo"></p>
+        </div>
+        <p class="acciones-texto" id="teclado-estado" role="status" style="margin-top:12px"></p>
+        <p class="nota-audio" style="padding:12px 0 0">Antes de cambiar una pista se guarda una foto de lo que tiene; Deshacer la restaura.</p>
+      </section>
+
+      <!-- SONIDOS -->
+      <section id="panel-sonidos" role="tabpanel" aria-labelledby="sonidos-title" hidden>
+        <div class="section-header">
+          <h2 id="sonidos-title" class="section-title">Sonidos</h2>
+          <p class="muted" id="sonidos-cuenta" role="status" style="font-size:13px"></p>
+        </div>
+        <p class="intro">Busca un sonido y mándalo a una parte del teclado. Nada se aplica hasta pulsar «Aplicar al teclado» en la pestaña Teclado. Los pads se eligen en la pestaña Pads.</p>
+        <nav class="secciones" id="sonidos-secciones" aria-label="Familias de sonidos"></nav>
+        <div class="filtros" role="search">
+          <input type="search" class="search-input" id="sonidos-buscar" aria-label="Buscar sonidos" placeholder="Buscar: Steinway, flauta, Rhodes, cello…">
+          <label class="campo">Banco <select id="sonidos-banco"></select></label>
+          <label class="campo">Fabricante <select id="sonidos-fabricante"></select></label>
+          <button class="paleta" type="button" id="sonidos-favs" aria-pressed="false">★ Favoritos</button>
+          <button class="paleta" type="button" id="sonidos-recientes" aria-pressed="false">Recientes</button>
+        </div>
+        <p class="mensaje" id="sonidos-mensaje" role="status" hidden></p>
+        <div class="tarjetas" id="sonidos-lista" aria-label="Sonidos disponibles"></div>
+      </section>
+
+      <!-- MEZCLA -->
+      <section id="panel-guitarra" role="tabpanel" aria-labelledby="guitarra-title" hidden>
+        <div class="section-header">
+          <h2 id="guitarra-title" class="section-title">Guitarra</h2>
+          <button class="btn" type="button" id="guitarra-original">Volver a la original</button>
+        </div>
+        <p class="intro">La guitarra entra por la Scarlett (entrada 1) a la pista GUITARRA. Elige un sonido: se cargan los pedales y el amplificador de tu biblioteca con efectos de Live, y la pista queda lista para tocar.</p>
+        <p class="acciones-texto" id="guitarra-estado" role="status"></p>
+        <div class="guitarra-lista" id="guitarra-lista"></div>
+      </section>
+
+      <section id="panel-knobs" role="tabpanel" aria-labelledby="knobs-title" hidden>
+        <div class="section-header">
+          <h2 id="knobs-title" class="section-title">Faders</h2>
+        </div>
+        <p class="intro">Las 9 barras de arriba del KeyLab, en el mismo orden. Cada una sube y baja el volumen de una pista; elige abajo cuál. La 9 es el volumen general. Si mueves un fader en el teclado, aquí se ve. La <strong>perilla 1</strong> (la primera de las redondas) baja y sube la velocidad, de 60 a 160 bpm; las demás perillas no hacen nada.</p>
+        <p class="aviso" id="faders-aviso" role="status" hidden></p>
+        <div class="faders" id="faders" aria-label="Faders del KeyLab"></div>
+      </section>
+
+      <!-- EJERCICIOS -->
+      <section id="panel-ejercicios" role="tabpanel" aria-labelledby="ej-title" hidden>
+        <div class="section-header">
+          <h2 id="ej-title" class="section-title">Ejercicios</h2>
+          <p class="muted" style="font-size:13px">Piano con Beyer, guitarra con Alexander y gypsy</p>
+        </div>
+        <div class="exercise-panel">
+          <div class="exercise-header">
+            <div class="exercise-select"><label>Instrumento<select id="ej-instrumento"><option value="piano">Piano (Beyer)</option><option value="guitarra">Guitarra (Alexander + gypsy)</option></select></label></div>
+            <div class="exercise-select"><label>Semana<select id="ej-week"></select></label></div>
+            <div class="exercise-select"><label>Ejercicio<select id="ej-exercise"></select></label></div>
+          </div>
+          <div id="exercise-detail" style="padding:14px 16px;background:var(--goma);border-radius:10px;min-height:80px;line-height:1.7"></div>
+          <div class="exercise-diagram" id="exercise-diagram"></div>
+          <div style="margin-top:16px"><button class="btn primary" id="ej-send-live">Crear clip en PIANO</button></div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <footer class="bottombar" role="contentinfo">
+    <div class="status-info">
+      <span class="status-item"><span class="status-dot" id="live-dot" aria-hidden="true"></span>Live</span>
+    </div>
+    <button class="btn icon" id="log-toggle" aria-label="Registro técnico" title="Registro técnico"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/><path d="M9 13h6M9 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </footer>
+
+  <div class="log-panel" id="log-panel" role="log" aria-live="polite" aria-label="Registro técnico" hidden>
+    <div class="log-header"><strong>Registro técnico</strong><button class="btn icon small" id="log-close" aria-label="Cerrar registro"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="log-content" id="log-content"></div>
+  </div>
+</div>
+
+<script>
+window.PADS_TOKEN = "__TOKEN__";
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

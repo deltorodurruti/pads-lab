@@ -1,0 +1,185 @@
+{
+ "tracks": [
+  "PADS"
+ ],
+ "piano_track": "",
+ "guitar_track": "",
+ "key_tracks": [],
+ "fader_tracks": [
+  "PADS",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "tempo": 90,
+ "root_note": 2,
+ "scale_name": "Minor",
+ "quantization": "none",
+ "restart_on_press": true,
+ "sections": [
+  {
+   "name": "Pads",
+   "length": 64.0,
+   "recipe": []
+  }
+ ],
+ "lengths": [
+  64.0
+ ],
+ "numerators": [
+  4
+ ],
+ "parts": [
+  {
+   "name": "PAD 1 - Pad 1",
+   "group": 0,
+   "pad_note": 36,
+   "scenes": [
+    [
+     [
+      36,
+      0.0,
+      64.0,
+      100,
+      false
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PAD 2 - Pad 2",
+   "group": 0,
+   "pad_note": 37,
+   "scenes": [
+    [
+     [
+      37,
+      0.0,
+      64.0,
+      100,
+      false
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PAD 3 - Pad 3",
+   "group": 0,
+   "pad_note": 38,
+   "scenes": [
+    [
+     [
+      38,
+      0.0,
+      64.0,
+      100,
+      false
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PAD 4 - Pad 4",
+   "group": 0,
+   "pad_note": 39,
+   "scenes": [
+    [
+     [
+      39,
+      0.0,
+      64.0,
+      100,
+      false
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PAD 5 - Pad 5",
+   "group": 0,
+   "pad_note": 40,
+   "scenes": [
+    [
+     [
+      40,
+      0.0,
+      64.0,
+      100,
+      false
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PAD 6 - Pad 6",
+   "group": 0,
+   "pad_note": 41,
+   "scenes": [
+    [
+     [
+      41,
+      0.0,
+      64.0,
+      100,
+      false
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PAD 7 - Pad 7",
+   "group": 0,
+   "pad_note": 42,
+   "scenes": [
+    [
+     [
+      42,
+      0.0,
+      64.0,
+      100,
+      false
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PAD 8 - Pad 8",
+   "group": 0,
+   "pad_note": 43,
+   "scenes": [
+    [
+     [
+      43,
+      0.0,
+      64.0,
+      100,
+      false
+     ]
+    ]
+   ]
+  }
+ ],
+ "group_lengths": {
+  "0": 64.0
+ },
+ "auto_arrange": false,
+ "knobs": [
+  {
+   "label": "Velocidad",
+   "explica": "Perilla 1: baja y sube el tempo de Live, de 60 a 160 bpm.",
+   "targets": [
+    {
+     "song": "tempo",
+     "bpm": [
+      60,
+      160
+     ]
+    }
+   ]
+  }
+ ]
+}
